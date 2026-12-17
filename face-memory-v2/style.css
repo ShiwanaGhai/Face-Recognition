@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{text-align:center;padding:20px}header select{padding:6px;border-radius:8px}main{max-width:720px;margin:auto;padding:12px}
+.card{background:#1e293b;border-radius:12px;padding:16px;margin:12px 0}.hidden{display:none!important}
+.video-wrap{position:relative}video{width:100%;border-radius:12px;background:#000;transform:scaleX(-1)}
+#status{position:absolute;left:8px;bottom:8px;background:#000a;padding:6px 10px;border-radius:8px;max-width:90%}
+.row{display:flex;gap:8px;margin:8px 0}input,textarea{flex:1;padding:10px;border-radius:8px;border:0;font-size:16px}
+textarea{min-height:70px}button{padding:10px 14px;margin:2px;border:0;border-radius:8px;background:#38bdf8;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}button.danger{background:#f87171}button.ghost{background:#475569;color:#fff}button.listening{background:#facc15}
+#log{max-height:260px;overflow:auto;margin-bottom:8px}.bot{color:#7dd3fc;margin:6px 0}.user{color:#fde68a;margin:6px 0;text-align:right}
+#mode,#authMsg,#loadMsg{font-size:14px;color:#94a3b8}

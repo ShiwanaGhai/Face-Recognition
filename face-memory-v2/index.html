@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face Memory Assistant</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+<h1>🧠 Face Memory Assistant</h1><p>It learns your face once, then remembers you.</p>
+<select id="lang"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select>
+</header>
+<main>
+<section id="authCard" class="card hidden">
+<h2>Sign in to sync across devices</h2>
+<div class="row"><input id="email" type="email" placeholder="Email"></div>
+<div class="row"><input id="password" type="password" placeholder="Password (min 6 characters)"></div>
+<button id="signInBtn">Sign in</button> <button id="signUpBtn">Create account</button>
+<button id="skipBtn" class="ghost">Continue without account (this device only)</button>
+<p id="authMsg"></p>
+</section>
+
+<section id="consent" class="card hidden">
+<h2>Before we start</h2>
+<p>This app uses your camera and microphone. Face data (128 numbers per sample, not photos) and notes are stored <span id="whereStored">in this browser only</span>. If chat AI is enabled, your saved notes and messages are sent to an AI provider to generate replies. Only register people who agree to it.</p>
+<label><input type="checkbox" id="agree"> I agree</label><br><br>
+<button id="startBtn" disabled>Start camera</button>
+<p id="loadMsg"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="video-wrap"><video id="video" autoplay muted playsinline></video><div id="status">Loading…</div></div>
+<p id="mode"></p>
+
+<div id="register" class="card hidden">
+<h3>Nice to meet you! Tell me about yourself</h3>
+<div class="row"><input id="nameInput" placeholder="Your name"><button class="mic" data-target="nameInput">🎤</button></div>
+<div class="row"><textarea id="infoInput" placeholder="Anything you want me to remember (e.g. I like cricket. My birthday is 5 May.)"></textarea><button class="mic" data-target="infoInput">🎤</button></div>
+<button id="saveBtn">Save &amp; remember me</button>
+<button id="cancelBtn" class="ghost">Not now</button>
+</div>
+
+<div id="chat" class="card hidden">
+<div id="log"></div>
+<div class="row"><input id="msgInput" placeholder="Type or speak to me…"><button class="mic" data-target="msgInput">🎤</button><button id="sendBtn">Send</button></div>
+</div>
+
+<div class="card">
+<button id="moreBtn">Improve my face data (more angles)</button>
+<button id="exportBtn">Export notes</button>
+<button id="forgetBtn" class="danger">Forget current person</button>
+<button id="wipeBtn" class="danger">Delete ALL data</button>
+<button id="logoutBtn" class="ghost hidden">Log out</button>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
